@@ -5,8 +5,8 @@ RUN apk add --no-cache curl unzip
 
 # Renovate updates the release version and archive checksum as one dependency.
 # renovate: datasource=github-release-attachments packageName=sabre-io/Baikal
-ARG BAIKAL_VERSION=0.13.0
-ARG BAIKAL_SHA256=81e74df123230e863f608d228fdd7b9a1a788f60b04d37e6973c302192e83f32
+ARG BAIKAL_VERSION=0.13.1
+ARG BAIKAL_SHA256=c24875733394dcf4f2f95bb18dac0e9eacc4392082e1960f08122c18304ccd56
 RUN curl --fail --silent --show-error --location --retry 3 --max-time 120 \
         --output baikal.zip "https://github.com/sabre-io/Baikal/releases/download/${BAIKAL_VERSION}/baikal-${BAIKAL_VERSION}.zip" \
     && printf '%s  %s\n' "$BAIKAL_SHA256" baikal.zip | sha256sum -c - \
